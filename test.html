@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué programa se repite en tu vida?</title>
+<meta name="description" content="Veinte frases, tres minutos. Descubrí el programa que se repite en tu vida y la creencia que lo sostiene. Test de Mar Alderete, Mentora en Prosperidad Consciente.">
+<meta property="og:title" content="¿Qué programa se repite en tu vida?">
+<meta property="og:description" content="Veinte frases, tres minutos. Descubrí el programa que se repite en tu vida y la creencia que lo sostiene.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:only light;--bg:#efe4d3;--paper:#fbf6ee;--ink:#49382c;--soft:#735d4c;--clay:#a35c40;--gold:#c9a566;--line:#dccab0}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:620px;margin:auto;padding:18px 18px 40px}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}header p{text-wrap:balance}
+button,.cta{font:inherit;color:inherit;cursor:pointer;min-height:48px;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+h1:focus,h2:focus{outline:0}
+[hidden]{display:none!important}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;padding:14px 22px;border:0;border-radius:14px;background:var(--clay);color:#fff;font-weight:600;font-size:18px;text-align:center;text-decoration:none}
+.cta:hover{background:#8f4e35}
+.link{background:none;border:0;padding:8px 4px;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.who{text-align:center;font-size:16px;color:var(--soft)}
+canvas{display:block;width:100vw;margin-left:calc(50% - 50vw);height:clamp(230px,40vh,340px);transition:height .5s}
+body.play canvas{height:clamp(110px,18vh,160px)}
+#start{text-align:center;display:grid;gap:18px}
+#start h1{font-size:clamp(36px,10vw,52px)}
+#start p{max-width:32em;margin:auto}
+.small{font-size:15px;color:var(--soft)}
+</style>
+<main>
+<p class="who">Mar Alderete, Mentora en Prosperidad Consciente</p>
+<canvas id="hilo" aria-hidden="true"></canvas>
+
+<section id="start">
+<h1 id="t0" tabindex="-1">¿Qué programa se repite en tu vida?</h1>
+<p>Lo que ves afuera refleja un programa que aprendiste hace mucho. Vas a leer veinte frases: decime cuánto se parece cada una a tu vida y descubrí la creencia que hay detrás.</p>
+<button class="cta" id="go">Empezar el test</button>
+<p class="small">Lleva unos 3 minutos. Al final te pido tu nombre y tu mail para mostrarte el resultado.</p>
+</section>
+
+<style>
+#quiz h2{min-height:3.36em;font-size:clamp(27px,7vw,36px);margin:4px 0 18px}
+#quiz .count{color:var(--soft);font-size:15px}
+#opts{display:grid;gap:10px}
+#opts button{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;line-height:1.4;transition:background .15s,border-color .15s}
+#opts button:hover{border-color:var(--gold)}
+#opts button.on{background:#f3ddc9;border-color:var(--clay)}
+#quiz .in{animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+</style>
+<section id="quiz" hidden>
+<div class="in" id="card">
+<p class="count" id="count"></p>
+<h2 id="t1" tabindex="-1"></h2>
+<div id="opts"></div>
+</div>
+<button class="link" id="back">Volver a la anterior</button>
+</section>
+
+<style>
+#gate form{display:grid;gap:14px;margin-top:20px}
+#gate h2{font-size:clamp(30px,8vw,40px);margin-bottom:10px}
+#gate label{display:grid;gap:6px;font-weight:600}
+#gate label span{font-weight:400}
+#gate input[type=text],#gate input[type=email],#gate input[type=tel]{font:inherit;font-weight:400;color:inherit;width:100%;min-height:50px;padding:10px 14px;border:1.5px solid #a58d73;border-radius:12px;background:var(--paper)}
+#gate .ok{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;padding:6px 0}
+#gate .ok input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--clay)}
+#err{color:#8c2f1b;font-weight:600}
+</style>
+<section id="gate" hidden>
+<h2 id="t3" tabindex="-1">Tu resultado está listo</h2>
+<p>Dejame tu nombre y tu mail y lo ves ahora mismo.</p>
+<form id="lead" novalidate>
+<label>Nombre<input type="text" id="nombre" name="nombre" autocomplete="given-name" maxlength="80"></label>
+<label>Mail<input type="email" id="mail" name="mail" autocomplete="email" inputmode="email" maxlength="120"></label>
+<label>WhatsApp <span class="small">Si querés. Ponelo con código de área.</span><input type="tel" id="cel" name="cel" autocomplete="tel" maxlength="30"></label>
+<label class="ok"><input type="checkbox" id="acepto"><span>Acepto que Mar Alderete guarde estos datos y me escriba por mail, o por WhatsApp si dejo mi número, con contenido y novedades. Puedo pedir la baja cuando quiera.</span></label>
+<p id="err" role="alert"></p>
+<button class="cta" id="see">Ver mi resultado</button>
+<p class="small">Se guarda solamente lo que escribas en esta pantalla. Tus respuestas y tu resultado quedan en tu pantalla.</p>
+<p class="small" id="demo"><b>Versión de prueba:</b> los datos que escribas acá todavía no se guardan.</p>
+</form>
+<button class="link" id="back2">Volver a la anterior</button>
+</section>
+
+<style>
+#res{display:grid;gap:26px}
+#res header{text-align:center;display:grid;gap:10px}
+#res h2{font-size:clamp(42px,12vw,60px);color:var(--clay)}
+#res .say{font:24px/1.3 Marcellus,Georgia,serif;text-wrap:balance}
+#res h3{font-size:23px;margin-bottom:8px}
+#res ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#res li{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.new{background:var(--paper);border-radius:18px;padding:22px 20px;display:grid;gap:16px}
+.new .say{color:var(--clay)}
+.row{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:12px;align-items:center;padding:5px 0}
+.bar{height:12px;border-radius:6px;background:#e2d2ba}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--gold)}
+.row.top{font-weight:600}.row.top i{background:var(--clay)}
+.act{display:grid;gap:10px;text-align:center}
+.join{background:var(--paper);color:var(--clay);border:1.5px solid var(--clay)}.join:hover{background:#f3ddc9}
+.act h3+p{margin-bottom:4px}.act .sep{margin-top:22px}
+.act .two{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+footer{text-align:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:10px}
+footer .m{font:20px/1.35 Marcellus,Georgia,serif}
+footer a{color:var(--clay)}
+</style>
+<section id="res" hidden>
+<header>
+<p>El programa que más se repite hoy en tu vida es</p>
+<h2 id="t2" tabindex="-1"></h2>
+<p>Y la creencia que lo sostiene</p>
+<p class="say" id="say"></p>
+</header>
+<p id="what"></p>
+<p id="near" hidden></p>
+<div><h3>Cómo se refleja en tu vida</h3><ul id="signs"></ul></div>
+<div class="new">
+<div><h3>La frase para empezar a reprogramarlo</h3><p class="say" id="fresh"></p></div>
+<div><h3>Un paso para hoy</h3><p id="step"></p></div>
+</div>
+<div><h3>Tu mapa completo</h3><div id="map"></div></div>
+<div class="act">
+<h3>¿Querés profundizar?</h3>
+<p>Este test es para hacer a solas y te da una primera pista. Hay programas más profundos que se miran mejor en compañía, con tiempo y con cuidado. Si querés dar ese paso, escribime y lo vemos juntos.</p>
+<a class="cta" id="wa" target="_blank" rel="noopener">Escribirle a Mar por WhatsApp</a>
+<p class="small">+54 9 11 3286-7104</p>
+<h3 class="sep">Sumate a Ahora Sí</h3>
+<p>Es mi comunidad gratuita de WhatsApp, donde comparto recursos para vivir mejor.</p>
+<a class="cta join" id="grupo" target="_blank" rel="noopener">Quiero sumarme al grupo</a>
+<p class="small" id="demo2"><b>Versión de prueba:</b> este botón todavía no lleva al grupo.</p>
+<div class="two"><button class="link" id="copy">Copiar mi resultado</button><button class="link" id="again">Hacerlo de nuevo</button></div>
+</div>
+</section>
+
+<footer>
+<p class="m">La vida es un juego. Te acompaño a recordar quién viniste a Ser.</p>
+<p><a href="https://www.maralderetementora.com" target="_blank" rel="noopener">maralderetementora.com</a></p>
+<p class="small">Este test es una guía para conocerte. No es un diagnóstico ni reemplaza la consulta con un profesional de la salud.</p>
+<p class="small">Si hoy alguien te lastima o te da miedo, lo primero es que estés a salvo, y nunca es tu culpa. En Argentina podés llamar gratis a la <a href="tel:144">Línea 144</a>, las 24 horas, y ante una emergencia al <a href="tel:911">911</a>. Si estás en un momento muy difícil o pensás en hacerte daño, llamá gratis al <a href="tel:08009990091">0800 999 0091</a>, salud mental, las 24 horas en todo el país. Si estás en otro país, buscá la línea de ayuda local.</p>
+<p class="small">© 2026 Mar Alderete. Todos los derechos reservados.</p>
+</footer>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const B={
+E:{n:'Escasez',say:'“No alcanza, y si alcanza, se termina.”',what:'Es un programa que hace sentir que siempre falta algo: plata, tiempo, amor, oportunidades. Muchas veces se graba en una casa donde se vivía con miedo a que faltara, y sigue funcionando aunque hoy la realidad sea otra.',signs:['La plata entra y ya tiene por dónde irse.','Te cuesta gastar en vos, aunque puedas.','Aceptás menos de lo que querés, por las dudas.'],fresh:'“Hoy tengo, y puedo recibir más.”',step:'Anotá tres cosas que hoy tenés de sobra. Pueden ser chiquitas: tiempo, amigos, ideas, comida en la heladera.'},
+C:{n:'Culpa',say:'“Si yo estoy bien, le estoy fallando a alguien.”',what:'Es un programa que te hace cargar con lo tuyo y también con lo ajeno. Suele grabarse cuando desde temprano sentiste que el ánimo de la casa dependía de vos.',signs:['Pedís perdón hasta cuando te chocan a vos.','Descansás y te sentís en falta.','Repasás de noche lo que dijiste de día.'],fresh:'“Puedo estar bien y seguir queriendo a los míos.”',step:'Date hoy un gusto de diez minutos, sin explicarle a nadie por qué.'},
+M:{n:'Merecimiento',say:'“Lo bueno que llega no es para mí.”',what:'Es un programa que se activa con lo que viene de afuera: un regalo, un pago, un elogio, una oportunidad, un amor. Llega lo bueno y algo adentro dice que no te lo merecés. Suele grabarse cuando el cariño o los premios había que ganárselos portándose bien, y uno aprende a pedir poquito.',signs:['Te cuesta cobrar o pedir lo que vale lo tuyo.','Te regalan algo y ya pensás cómo devolverlo.','Aparece una oportunidad linda y la dejás pasar.'],fresh:'“Me permito recibir lo bueno que llega.”',step:'Cuando hoy alguien te diga algo lindo o te ofrezca ayuda, contestá solamente gracias.'},
+D:{n:'Desvalorización',say:'“Yo no valgo.”',what:'Es un programa que funciona puertas adentro. No hace falta que pase nada ni que nadie diga nada: estás a solas y te sentís mal con vos. Suele grabarse cuando hubo más correcciones que abrazos, y esa voz quedó sonando como si fuera la tuya.',signs:['Estás a solas y te empezás a criticar.','Te mirás al espejo y ves primero lo que no te gusta.','Terminás algo bien y para vos no vale nada.'],fresh:'“Yo valgo por ser quien soy.”',step:'Mirate un minuto al espejo y decite en voz alta algo que valorás de vos. Si te cuesta, empezá por algo chiquito.'},
+A:{n:'Abandono',say:'“Si me muestro como soy, me dejan.”',what:'Es un programa que vive esperando la despedida. A veces empezó con alguien que faltó, y a veces con alguien que estaba en casa pero no estaba disponible. Desde ahí uno aprende a aferrarse o a irse primero.',signs:['Un mensaje sin contestar te arruina la tarde.','Callás lo que sentís para que el otro se quede.','Te cuesta estar a solas con vos.'],fresh:'“Yo me quedo conmigo, y elijo a quienes me eligen.”',step:'Decile hoy a alguien de confianza algo que sentís y que venías callando. Una frase alcanza.'},
+X:{n:'Exclusión',say:'“Yo no soy parte.”',what:'Es un programa que te hace mirar la fiesta desde la puerta. Suele grabarse cuando en la familia, en la escuela o en el barrio te sentiste diferente, y uno aprende a quedarse a un costado.',signs:['Sentís que todos se enteran antes que vos.','En los grupos hablás poco o te vas temprano.','Tenés gente alrededor y te sentís aparte.'],fresh:'“Tengo mi lugar, y puedo ocuparlo.”',step:'Escribile hoy a alguien y proponele vos el plan, aunque sea un café.'},
+T:{n:'Traición',say:'“Si confío, me van a engañar.”',what:'Es un programa que te hace vivir atento a la mentira, al engaño o a la infidelidad. Suele grabarse cuando alguien importante rompió tu confianza. Lo que hizo esa persona es responsabilidad de ella. Lo que hoy podés mirar es cómo quedó tu confianza.',signs:['Buscás la segunda intención en lo que te dicen.','Te cuesta delegar o contar algo íntimo.','Una mentira chica te trae todas las anteriores.'],fresh:'“Confío en mí para elegir en quién confiar.”',step:'Pensá en una persona que sí cumplió con vos y contale hoy lo que eso significó.'},
+V:{n:'Violencia',say:'“La vida es una pelea y me tengo que defender.”',what:'Es un programa que cuesta ver, porque el maltrato se vuelve tan conocido que parece normal. Suele grabarse en lugares donde había que estar en guardia para cuidarse. Un insulto, una humillación, un empujón o un golpe son violencia, aunque la otra persona haya tenido un mal día, y nunca son tu culpa. Al final de esta página tenés teléfonos para pedir ayuda.',signs:['Justificás a quien te trata mal.','Cuidás cada palabra para que no se enoje.','La calma te inquieta, como si algo estuviera por pasar.'],fresh:'“Merezco buen trato, todos los días.”',step:'Contale a alguien de confianza cómo te tratan, tal como pasa, sin justificar a nadie.'},
+P:{n:'Depredación',say:'“Cuando por fin lo tengo, ya no lo quiero.”',what:'Es un programa que sabe conseguir y todavía no sabe quedarse. Soñás con algo, lo lográs, y al poco tiempo pierde el gusto. Entonces lo descuidás o hacés algo que lo rompe, y volvés a empezar de cero. Suele grabarse en historias donde lo bueno duraba poco o nadie mostraba cómo disfrutarlo.',signs:['Conseguís el trabajo, el cliente o la relación, y enseguida te parece poco.','Cuando todo está bien, hacés algo que lo complica.','Te entusiasma más ir a buscar que cuidar lo que ya tenés.'],fresh:'“Puedo quedarme, disfrutar y cuidar lo que logré.”',step:'Elegí algo que soñaste y hoy ya tenés. Regalale diez minutos de atención, como el primer día.'},
+S:{n:'Sufrimiento',say:'“Todo lo bueno cuesta, y tiene que doler.”',what:'Es un programa que desconfía de lo fácil. Muchas veces se hereda: madres, padres y abuelos que se rompieron el lomo y enseñaron que la vida era sacrificio. Se los honra también viviendo más liviano.',signs:['Si algo te sale fácil, sentís que no vale.','Siempre te toca la parte más pesada.','Pedir ayuda te cuesta más que hacer todo por tu cuenta.'],fresh:'“Lo bueno también puede llegarme fácil.”',step:'Elegí una tarea de hoy y pedile a alguien que la haga por vos.'}
+};
+/* Dos frases por programa. Cada respuesta suma de 0 a 3, así varios programas pueden salir altos a la vez. */
+const Q=[
+['La plata entra y se va, nunca alcanza.','E'],
+['Cuando digo que no, después me siento mal.','C'],
+['Mido lo que digo para que la otra persona no explote.','V'],
+['Me cuesta cobrar o pedir lo que vale lo mío.','M'],
+['Callo lo que siento para que el otro se quede.','A'],
+['Consigo algo que soñaba y al poco tiempo pierde el gusto.','P'],
+['Siento que lo bueno solo llega con mucho esfuerzo.','S'],
+['A solas, me critico y me siento mal conmigo.','D'],
+['Me cuesta confiar, busco la segunda intención.','T'],
+['Siento que no encajo, ni en mi familia ni en los grupos.','X'],
+['Aunque tenga, vivo con miedo a que falte.','E'],
+['Me incomoda recibir un regalo, un elogio o una ayuda.','M'],
+['Cuando alguien cercano me trata mal, pienso que tuvo un mal día.','V'],
+['Me cuesta disfrutar si alguien que quiero no está bien.','C'],
+['Tengo miedo de que las personas que quiero se vayan.','A'],
+['Siempre me toca la parte más pesada.','S'],
+['Hago algo bien y para mí no vale nada.','D'],
+['Cuando todo está bien, hago algo que lo arruina.','P'],
+['Descubro mentiras o engaños de gente en la que confié.','T'],
+['Los demás hacen planes y yo quedo afuera.','X']
+];
+const R=[[0,'Nada'],[1,'Un poco'],[2,'Bastante'],[3,'Mucho']];
+/* Formulario de Google donde se guardan los contactos. Vacío: versión de prueba, no guarda nada. */
+const FORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSe0jtI2SkPuw8ksVdyV5iFd0r7SPu_ADXIFW3iQD9V82w6wqQ/formResponse',nombre:'entry.1929074464',mail:'entry.447806373',cel:'entry.1465111312'};
+/* Enlace del grupo gratuito de WhatsApp Ahora Sí. */
+const GRUPO='https://chat.whatsapp.com/CCyS6qOZdfK3q4fGL22qMA?s=sh&p=a&iam=2';
+let st={v:6,i:-1,a:[],tie:null,ok:false};
+const count=()=>{const c=Object.fromEntries(Object.keys(B).map(k=>[k,0]));st.a.forEach((n,i)=>c[Q[i][1]]+=n);return c};
+const leaders=()=>{const c=count(),m=Math.max(...Object.values(c));return Object.keys(c).filter(k=>c[k]===m)};
+const show=(id,f)=>{for(const s of['start','quiz','gate','res'])$(s).hidden=s!==id;document.body.classList.toggle('play',id!=='start');if(f){scrollTo(0,0);$(f).focus({preventScroll:true})}};
+
+function quiz(title,label,opts,chosen,pick){
+  show('quiz','t1');$('t1').textContent=title;$('count').textContent=label;
+  $('opts').replaceChildren(...opts.map(([k,t])=>{const b=document.createElement('button');b.textContent=t;if(k===chosen)b.className='on';b.onclick=()=>{if(lock)return;lock=true;for(const o of $('opts').children)o.className='';b.className='on';setTimeout(()=>{lock=false;pick(k)},220)};return b}));
+  const c=$('card');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');
+}
+let lock=false;
+function render(focus=true){
+  const n=Q.length;
+  if(st.i<0){show('start',focus&&'t0');goal(0,0);return}
+  if(st.i<n){goal(st.i/n,0);quiz(Q[st.i][0],`Frase ${st.i+1} de ${n}. ¿Cuánto se parece a tu vida?`,R,st.a[st.i],k=>{if(st.a[st.i]!==k)st.tie=null;st.a[st.i]=k;st.i++;render()});return}
+  const L=leaders();
+  if(L.length>1&&!L.includes(st.tie)){goal(.95,0);quiz('Hay más de un programa que pesa parecido. ¿Cuál de estas frases sentís más tuya?','Última pregunta para definir',L.map(k=>[k,B[k].say]),null,k=>{st.tie=k;render()});return}
+  const k=L.length>1?st.tie:L[0];
+  if(!st.ok){show('gate',focus&&'t3');goal(.97,0);$('err').textContent='';return}
+  result(k);
+}
+function result(k){
+  const b=B[k],c=count();show('res','t2');goal(1,1);
+  $('t2').textContent=b.n;for(const f of['say','what','fresh','step'])$(f).textContent=b[f];
+  const near=Object.keys(c).filter(x=>x!==k&&c[x]>1&&c[x]>=c[k]-1).sort((x,y)=>c[y]-c[x]).slice(0,2);
+  $('near').hidden=!near.length;$('near').textContent=near.length?`Muy cerca ${near.length>1?'aparecen':'aparece'} también ${near.map(x=>B[x].n+', con la creencia '+B[x].say.replace('.”','”')).join(', y ')}.`:'';
+  $('signs').replaceChildren(...b.signs.map(s=>{const l=document.createElement('li');l.textContent=s;return l}));
+  $('map').innerHTML=Object.keys(c).sort((x,y)=>(y===k)-(x===k)||c[y]-c[x]).map(x=>`<div class="row${x===k?' top':''}"><span>${B[x].n}</span><div class="bar" role="img" aria-label="${c[x]} puntos de 6"><i style="width:${c[x]/6*100}%"></i></div></div>`).join('');
+  $('wa').href='https://wa.me/5491132867104?text='+encodeURIComponent(`Hola Mar, hice tu test y me salió el programa ${b.n}. Quiero empezar a reprogramarlo.`);
+  $('copy').textContent='Copiar mi resultado';
+  $('copy').onclick=async()=>{const t=`Hice el test de Mar Alderete y me salió el programa ${b.n}. Mi frase para empezar a reprogramarlo: ${b.fresh}`;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copiado'}catch{$('copy').textContent='No se pudo copiar'}};
+}
+$('demo').hidden=!!FORM.url;$('demo2').hidden=!!GRUPO;if(GRUPO)$('grupo').href=GRUPO;
+$('lead').onsubmit=e=>{
+  e.preventDefault();
+  const n=$('nombre').value.trim(),m=$('mail').value.trim();
+  const bad=(t,id)=>{$('err').textContent=t;$(id).focus()};
+  if(!n)return bad('Escribí tu nombre.','nombre');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return bad('Revisá tu mail, parece que le falta algo.','mail');
+  const w=$('cel').value.trim();
+  if(w&&w.replace(/\D/g,'').length<8)return bad('Revisá tu WhatsApp, parece que le faltan números. También podés dejarlo vacío.','cel');
+  if(!$('acepto').checked)return bad('Para seguir, marcá que aceptás.','acepto');
+  if(FORM.url)fetch(FORM.url,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({[FORM.nombre]:n,[FORM.mail]:m,[FORM.cel]:w})}).catch(()=>{});
+  st.ok=true;render();
+};
+$('back2').onclick=()=>{st.i--;st.tie=null;render()};
+$('go').onclick=()=>{st={v:6,i:0,a:[],tie:null,ok:st.ok};render()};
+$('again').onclick=()=>{st={v:6,i:-1,a:[],tie:null,ok:st.ok};render()};
+$('back').onclick=()=>{if(lock)return;st.i--;render()};
+
+/* hilo: enredado al empezar, se desata con cada respuesta, queda un solo nudo al final */
+const cv=$('hilo'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
+let cur=[0,0],aim=[0,0],raf=0;
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+function pts(W,H,ph,t,loop){
+  const P=[],N=420,R=Math.min(W*.36,H*.95,300),r=H*.4;
+  for(let j=0;j<=N;j++){const u=j/N,w=sm(.1,.3,u)*(1-sm(.7,.9,u))*(1-t);
+    const lx=-20+(W+40)*u,ly=H/2+Math.sin(u*6.3+ph)*H*.07;
+    const a=u*Math.PI*2;
+    const q0=a*7+ph,th=a*.8+ph,m=.5+.12*Math.sin(a*3),ex=Math.cos(q0),ey=Math.sin(q0)*m;
+    let x=lx+(W/2+R*(ex*Math.cos(th)-ey*Math.sin(th))-lx)*w,y=ly+(H/2+r*1.08*(ex*Math.sin(th)+ey*Math.cos(th))-ly)*w;
+    const s=Math.min(1,Math.max(0,(u-.4)/.2)),q=s*Math.PI*2,k=H*.3*loop;
+    x+=Math.sin(q)*k*1.5;y+=k*.75-(1-Math.cos(q))*k;
+    P.push([x,y])}
+  return P}
+function draw(){
+  const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+  if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+  const lw=Math.max(5,H*.026);
+  const th=[[pts(W,H,2.1,cur[0],0),'#d6b988',lw*.8],[pts(W,H,.4,cur[0],cur[1]),'#b06d50',lw]];
+  const seg=(P,a,b,w,c,cap)=>{g.beginPath();g.moveTo(...P[a]);for(let j=a+1;j<=b;j++)g.lineTo(...P[j]);g.lineWidth=w;g.strokeStyle=c;g.lineCap=cap;g.lineJoin='round';g.stroke()};
+  for(let j=0;j<420;j+=6)for(const[P,c,w]of th){seg(P,j,j+6,w+5,'#efe4d3','butt');seg(P,Math.max(0,j-3),j+6,w,c,'round')}
+}
+function tick(){raf=0;let far=0;for(const j of[0,1]){const e=aim[j]-cur[j];cur[j]+=e*.09;far=Math.max(far,Math.abs(e))}
+  if(far<.002||still.matches)cur=[...aim];else raf=requestAnimationFrame(tick);draw()}
+function goal(t,l){aim=[t,l];if(!raf)raf=requestAnimationFrame(tick)}
+const ro=new ResizeObserver(draw);ro.observe(cv);
+
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st);
+const boot=d=>{if(d&&d.v===6&&Array.isArray(d.a)&&Number.isInteger(d.i))st=d;render(false)};
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script>
+</body>
+</html>
